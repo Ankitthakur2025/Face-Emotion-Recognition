@@ -1,15 +1,29 @@
 # Face Emotion Recognition
 
-A Python computer vision project that classifies detected faces into seven facial-expression categories. It uses MobileNetV2 with TensorFlow/Keras for classification and an OpenCV Haar cascade for face detection. The webcam preview overlays the predicted expression on the video.
+**A Python webcam demo that detects faces and labels one of seven visible expressions.**
 
-## Quick start
+[Open notebook](Face%20Emotion%20Recognition.ipynb) · [How it works](#how-it-works) · [Run the demo](#run-the-demo)
 
-1. Open [Face Emotion Recognition.ipynb](Face%20Emotion%20Recognition.ipynb) in Jupyter from this repository’s root folder.
-2. In a Python environment with Jupyter, TensorFlow, OpenCV, NumPy, and Matplotlib, run the inference cells near the end of the notebook. They load the included `Final_model_95p07.h5` model and open the default webcam.
-3. Run it on a machine with camera access and a desktop display. If you retrain the model, first replace the notebook’s machine-specific dataset paths with the local `train/` and `test/` directories.
+![Concept illustration of facial expression classification, not a screenshot of this system](https://raw.githubusercontent.com/Ankitthakur2025/ankit-thakur-portfolio.dev/main/assets/images/projects/face.png)
 
-## What the demo shows
+*Project cover illustration. The scores and landmark overlay are illustrative, not output from this model.*
 
-Webcam frame → face detection → crop and resize → seven-class prediction → label overlay.
+## How it works
 
-The labels describe visible expressions, not a person’s feelings, intent, or mental state. Lighting, camera position, and training data can affect results.
+```mermaid
+flowchart LR
+    A["Webcam frame"] --> B["OpenCV face detection"] --> C["Crop and resize"] --> D["MobileNetV2 classifier"] --> E["Expression label on frame"]
+```
+
+1. **Detect:** OpenCV’s Haar cascade finds faces in the webcam frame.
+2. **Classify:** The notebook crops and resizes each detected face, then passes it to the TensorFlow model.
+3. **Display:** The webcam preview shows the highest-scoring expression label on the video.
+
+## Run the demo
+
+1. Install Jupyter, TensorFlow, OpenCV, NumPy, and Matplotlib in a Python environment.
+2. Open [Face Emotion Recognition.ipynb](Face%20Emotion%20Recognition.ipynb) from the repository root.
+3. Run the inference cells near the end. They load `Final_model_95p07.h5` and open the default webcam. A camera and local desktop display are needed.
+4. To retrain, point the notebook’s dataset paths at the local `train/` and `test/` directories.
+
+The model labels visible expressions, not a person’s feelings or mental state. Lighting and camera angle can change the output.
